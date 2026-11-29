@@ -187,6 +187,7 @@
     "badge": "Admin",
     "viewSite": "View website",
     "signOut": "Sign out",
+    "signedInAs": "Signed in as",
     "login": {
       "title": "Admin sign-in",
       "subtitle": "For salon staff only.",

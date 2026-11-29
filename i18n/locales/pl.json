@@ -187,6 +187,7 @@
     "badge": "Admin",
     "viewSite": "Zobacz stronę",
     "signOut": "Wyloguj",
+    "signedInAs": "Zalogowano jako",
     "login": {
       "title": "Logowanie do panelu",
       "subtitle": "Tylko dla personelu salonu.",

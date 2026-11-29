@@ -1,48 +1,14 @@
 <script setup lang="ts">
 const { t, locale, locales } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
-const route = useRoute()
 const { count } = useCart()
+const { open: menuOpen, button: menuButton, close: closeMenu, toggle: toggleMenu } = useMobileMenu()
 
 const links = [
   { to: '/', label: 'nav.home' },
   { to: '/treatments', label: 'nav.treatments' },
   { to: '/booking', label: 'nav.booking' },
 ]
-
-const menuOpen = ref(false)
-const menuButton = ref<HTMLButtonElement>()
-
-function closeMenu({ restoreFocus = false } = {}) {
-  if (!menuOpen.value) return
-  menuOpen.value = false
-  if (restoreFocus) menuButton.value?.focus()
-}
-
-// Navigating (including switching language) closes the menu
-watch(() => route.fullPath, () => closeMenu())
-
-// Stop the page scrolling behind the open menu
-useHead({ bodyAttrs: { class: () => (menuOpen.value ? 'overflow-hidden md:overflow-auto' : '') } })
-
-function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape') closeMenu({ restoreFocus: true })
-}
-
-// The burger is hidden from md up: close the menu if the viewport grows past it
-let desktop: MediaQueryList | undefined
-const onBreakpoint = (e: MediaQueryListEvent) => e.matches && closeMenu()
-
-onMounted(() => {
-  document.addEventListener('keydown', onKeydown)
-  desktop = window.matchMedia('(min-width: 48rem)')
-  desktop.addEventListener('change', onBreakpoint)
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('keydown', onKeydown)
-  desktop?.removeEventListener('change', onBreakpoint)
-})
 </script>
 
 <template>
@@ -101,7 +67,7 @@ onBeforeUnmount(() => {
           :aria-label="t('nav.menu')"
           :aria-expanded="menuOpen"
           aria-controls="mobile-menu"
-          @click="menuOpen = !menuOpen"
+          @click="toggleMenu"
         >
           <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path v-if="menuOpen" stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
