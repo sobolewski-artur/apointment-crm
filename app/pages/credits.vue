@@ -18,7 +18,7 @@ const list = (Object.entries(photos) as [PhotoKey, Photo][])
     </p>
 
     <ul class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
-      <li v-for="photo in list" :key="photo.id">
+      <li v-for="(photo, i) in list" :key="photo.id" v-reveal="(i % 4) * 80">
         <a :href="unsplashPhotoPage(photo.slug)" target="_blank" rel="noopener" class="group block overflow-hidden rounded-2xl">
           <UnsplashImage
             :photo="photo.key"

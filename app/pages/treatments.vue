@@ -35,9 +35,12 @@ const visible = computed(() =>
       </button>
     </div>
 
-    <div class="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-      <TreatmentCard v-for="tr in visible" :key="tr.id" :treatment="tr" />
-    </div>
+    <!-- On filter change the old grid fades out, then the new cards stagger in via v-reveal -->
+    <Transition mode="out-in" leave-active-class="transition-opacity duration-150 ease-in" leave-to-class="opacity-0">
+      <div :key="active" class="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        <TreatmentCard v-for="(tr, i) in visible" :key="tr.id" v-reveal="(i % 3) * 100" :treatment="tr" />
+      </div>
+    </Transition>
 
     <Transition
       enter-active-class="transition duration-200 ease-out"

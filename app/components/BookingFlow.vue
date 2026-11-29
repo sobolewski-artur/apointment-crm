@@ -135,8 +135,8 @@ const inputClass = 'mt-1.5 block w-full rounded-xl border-0 bg-white px-3.5 py-2
 <template>
   <div>
     <!-- Success -->
-    <div v-if="confirmation" class="mx-auto max-w-xl rounded-3xl bg-white p-8 text-center ring-1 ring-stone-200 sm:p-12">
-      <div class="mx-auto flex size-14 items-center justify-center rounded-full bg-rose-100 text-2xl text-rose-600">✓</div>
+    <div v-if="confirmation" class="mx-auto max-w-xl animate-fade-up rounded-3xl bg-white p-8 text-center ring-1 ring-stone-200 sm:p-12">
+      <div class="mx-auto flex size-14 animate-pop items-center justify-center rounded-full bg-rose-100 text-2xl text-rose-600 [animation-delay:250ms]">✓</div>
       <h2 class="mt-6 font-serif text-3xl font-medium text-stone-900">
         {{ t('booking.success.title', { name: confirmation.name }) }}
       </h2>
